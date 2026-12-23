@@ -2,7 +2,7 @@
 
 # 🖼️ album-cloud
 
-Minimalist open-source single-site cloud album — a lightweight self-hosted alternative in the style of WeGo Album (zero e-commerce, zero visitor accounts).
+Minimalist open-source single-site cloud album — a lightweight self-hosted alternative in the style of 微购相册 (wegooooo.com), with zero e-commerce and zero visitor accounts.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/viggo-pod/album-cloud)
@@ -13,7 +13,7 @@ Minimalist open-source single-site cloud album — a lightweight self-hosted alt
 
 </div>
 
-**album-cloud is a minimalist open-source single-site cloud album, built as a lightweight self-hosted take on WeGo Album (微购相册)** — pairing a fast public directory/masonry viewer with a hardened admin workspace, dynamic watermarking, S3/Cloudflare R2 storage, async workers, and automated lifecycle management.
+**album-cloud is a minimalist open-source single-site cloud album, built as a lightweight self-hosted take on [微购相册](https://www.wegooooo.com/) (wegooooo.com)** — pairing a fast public directory/masonry viewer with a hardened admin workspace, dynamic watermarking, S3/Cloudflare R2 storage, async workers, and automated lifecycle management.
 
 ---
 
