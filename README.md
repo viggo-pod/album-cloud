@@ -17,6 +17,22 @@ Minimalist open-source single-site cloud album — a lightweight self-hosted alt
 
 ---
 
+## Screenshots
+
+| Public Directory (Mobile) | Public Album (Mobile) | Favorites (Mobile) |
+| :---: | :---: | :---: |
+| ![Public Directory Mobile](docs/screenshots/public-directory-mobile.png) | ![Public Album Mobile](docs/screenshots/public-album-mobile.png) | ![Public Favorites Mobile](docs/screenshots/public-favorites-mobile.png) |
+
+| Admin Login (Mobile) | Admin Directory (Mobile) | Admin Media Library (Mobile) | Admin Center (Mobile) |
+| :---: | :---: | :---: | :---: |
+| ![Admin Login Mobile](docs/screenshots/admin-login-mobile.png) | ![Admin Directory Mobile](docs/screenshots/admin-directory-mobile.png) | ![Admin Media Mobile](docs/screenshots/admin-media-mobile.png) | ![Admin Center Mobile](docs/screenshots/admin-me-mobile.png) |
+
+**Public Directory (Desktop)**
+
+![Public Directory Desktop](docs/screenshots/public-directory-desktop.png)
+
+---
+
 ## Highlights
 
 - **Public Gallery Experience**: Multi-level folder tree and masonry album browsing, photo/video lightbox viewer, original downloads with optional in-memory watermarking, local favorites and view history, short-link redirects (`/to?code=<code>`), shareable posters, new-album Web Push subscriptions, and English/Chinese switching.
