@@ -2,7 +2,7 @@
 
 # 🖼️ album-cloud
 
-面向单站/单品牌展示场景的自部署响应式纯云相册（无电商、无访客账号）。
+极简相册单站点，微购相册类型的极简开源版本（自部署、无电商、无访客账号）。
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/viggo-pod/album-cloud)
@@ -13,7 +13,7 @@
 
 </div>
 
-**album-cloud 提供专注、轻量、可完全自部署的照片与视频云相册平台** —— 将高速公开目录/瀑布流浏览端与安全加固的管理后台结合，内置内存动态水印、S3/Cloudflare R2 对象存储、异步任务队列与自动化存储生命周期管理。
+**album-cloud 是一个面向单站点展示场景的极简开源云相册，定位为微购相册类型的轻量化自部署版本** —— 将高速公开目录/瀑布流浏览端与安全加固的管理后台结合，内置内存动态水印、S3/Cloudflare R2 对象存储、异步任务队列与自动化存储生命周期管理。
 
 ---
 
