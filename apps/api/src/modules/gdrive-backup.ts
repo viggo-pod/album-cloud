@@ -406,6 +406,20 @@ export async function enqueueGdriveCloudBackup(
   });
 }
 
+/** 脱敏提取 Google Drive 备份失败原因，避免将本地密钥路径或底层异常原文推送至飞书。 */
+function formatSafeGdriveErrorReason(error: unknown): string {
+  const raw = error instanceof Error ? error.message : String(error);
+  const statusMatch = /(?:HTTP\s+|status\s*[:=]?\s*)(\d{3})/i.exec(raw);
+  if (statusMatch) return `HTTP ${statusMatch[1]}`;
+  if (error instanceof SyntaxError || /\bJSON\b/i.test(raw)) {
+    return 'invalid JSON configuration or response';
+  }
+  if (/\b(ENOENT|EACCES|EPERM)\b/.test(raw)) {
+    return 'credential file unreadable';
+  }
+  return 'unexpected error (see server logs)';
+}
+
 export async function runGdriveCloudBackupTask(options: {
   database: Database;
   task: TaskRecord;
@@ -445,10 +459,9 @@ export async function runGdriveCloudBackupTask(options: {
     }
   } catch (error) {
     if (options.feishuWebhook?.webhookUrl) {
-      const msg = error instanceof Error ? error.message : String(error);
       await sendFeishuWebhookMessage(
         options.feishuWebhook,
-        `[${storeLabel}] Google Drive 云端快照备份失败：${msg}`,
+        `[${storeLabel}] Google Drive 云端快照备份失败：${formatSafeGdriveErrorReason(error)}`,
         options.fetchImpl,
       ).catch(() => undefined);
     }
@@ -512,10 +525,9 @@ export function registerGdriveBackupRoutes(
     } catch (error) {
       request.log.warn({ err: error }, 'Google Drive cloud backup snapshot failed');
       if (options.feishuWebhook?.webhookUrl) {
-        const msg = error instanceof Error ? error.message : String(error);
         await sendFeishuWebhookMessage(
           options.feishuWebhook,
-          `[${storeLabel}] 手动触发 Google Drive 云端快照备份失败：${msg}`,
+          `[${storeLabel}] 手动触发 Google Drive 云端快照备份失败：${formatSafeGdriveErrorReason(error)}`,
           options.fetchImpl,
         ).catch(() => undefined);
       }
