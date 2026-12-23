@@ -78,7 +78,7 @@ flowchart TD
 - `node dist/db/migrate.js`（`db:migrate`）：执行 `0000_baseline.sql`（需要 `DATABASE_URL`）。
 - `node dist/cli/init-store.js`（`store:init`）：创建默认单站记录（需要 `DATABASE_URL`、`SITE_NAME`）。
 - `node dist/cli/task-worker.js`（`task:worker`）：启动后台任务 Worker。
-- `LIFECYCLE_ENABLED=1 node dist/cli/lifecycle-worker.js --dry-run | --execute`：预演或正式执行过期相册与无用文件清理（必须带上 `LIFECYCLE_ENABLED=1` 以及 `--dry-run` 或 `--execute`）。
+- `LIFECYCLE_ENABLED=1 node dist/cli/lifecycle-worker.js --dry-run | --execute`：试跑检查或正式清理过期相册与无用文件（必须带上 `LIFECYCLE_ENABLED=1` 以及 `--dry-run` 或 `--execute`）。
 
 ### 4. 反向代理提醒
 `deploy/nginx.conf` 默认会在内网/Cloudflare CIDR 下信任 `CF-Connecting-IP` 来取真实访客 IP。如果你前面接的是**非 Cloudflare** 反代（比如 Caddy、Traefik 或宿主机 Nginx），记得在前面抹掉或重写 `CF-Connecting-IP`，或者把 `deploy/nginx.conf` 里的私网 `set_real_ip_from` 删掉，免得别人伪造请求头绕过限流。
