@@ -1,0 +1,170 @@
+/* 统一相册/文件夹设置抽屉与两步删除流样式（对照 album-setting.jpg，严格使用 v1 令牌） */
+
+.settingsBody {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  gap: var(--ac-space-3);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--ac-space-3) var(--ac-space-4)
+    max(1.5rem, env(safe-area-inset-bottom));
+  background: var(--background);
+}
+
+.groupCard {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+.settingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ac-space-3);
+  min-height: 3rem;
+  padding: var(--ac-space-2_5) var(--ac-space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.settingRow:last-child {
+  border-bottom: 0;
+}
+
+.settingRowStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ac-space-1_5);
+  padding: var(--ac-space-2_5) var(--ac-space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.settingRowStack:last-child {
+  border-bottom: 0;
+}
+
+.settingLabel {
+  font-size: var(--ac-font-base);
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.settingHint {
+  font-size: var(--ac-font-xs);
+  color: var(--muted-foreground);
+}
+
+.selectInput {
+  height: 2.25rem;
+  width: 100%;
+  padding: 0 var(--ac-space-2_5);
+  border: 1px solid var(--input);
+  border-radius: var(--ac-panel-radius);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: var(--ac-font-base);
+}
+
+.toggleInput {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.dangerTrigger {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 3rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  color: var(--destructive);
+  font-size: var(--ac-font-md);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dangerTrigger:hover:not(:disabled) {
+  background: var(--muted);
+}
+
+.saveRow {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ac-space-2);
+  padding-top: var(--ac-space-1);
+}
+
+/* 相册数据卡片（对照 album-setting.jpg，轻量匿名统计） */
+.analyticsCard {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: var(--ac-space-2);
+  padding: var(--ac-space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+.analyticsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.analyticsTitle {
+  font-size: var(--ac-font-sm);
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.analyticsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--ac-space-2);
+}
+
+@media (max-width: 420px) {
+  .analyticsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.analyticsCell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: var(--ac-space-1_5) var(--ac-space-1);
+  border-radius: var(--ac-panel-radius);
+  background: var(--muted);
+  text-align: center;
+}
+
+.analyticsValue {
+  font-size: var(--ac-font-base, 0.875rem);
+  font-weight: 700;
+  color: var(--foreground);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.analyticsLabel {
+  font-size: var(--ac-font-2xs);
+  color: var(--muted-foreground);
+  line-height: 1.2;
+}

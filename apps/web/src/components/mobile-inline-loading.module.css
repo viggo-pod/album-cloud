@@ -1,0 +1,140 @@
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.loading {
+  display: grid;
+  gap: var(--ac-space-3);
+  min-width: 0;
+}
+
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ac-space-2_5);
+}
+
+.skeletonCard {
+  display: grid;
+  gap: var(--ac-space-1_8);
+  padding: var(--ac-space-2_2);
+  border: 1px solid var(--ac-color-border);
+  border-radius: var(--ac-panel-radius);
+  background: var(--ac-color-surface);
+}
+
+.skeletonList {
+  display: grid;
+  gap: var(--ac-space-2_4);
+}
+
+.skeletonRow {
+  display: grid;
+  gap: var(--ac-space-1_8);
+  padding: var(--ac-space-3);
+  border: 1px solid var(--ac-color-border);
+  border-radius: var(--ac-panel-radius);
+  background: var(--ac-color-surface);
+}
+
+.skeletonRowActions {
+  display: flex;
+  gap: var(--ac-space-1_8);
+}
+
+.skeletonMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ac-space-2);
+}
+
+.skeletonMetricTile {
+  display: grid;
+  gap: var(--ac-space-1_6);
+  padding: var(--ac-space-3);
+  border: 1px solid var(--ac-color-border);
+  border-radius: var(--ac-panel-radius);
+  background: var(--ac-color-surface);
+}
+
+.skeletonQuickGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ac-space-2);
+}
+
+.skeletonForm {
+  display: grid;
+  gap: var(--ac-space-3);
+  padding: var(--ac-space-3_5);
+  border: 1px solid var(--ac-color-border);
+  border-radius: var(--ac-panel-radius);
+  background: var(--ac-color-surface);
+}
+
+.skeletonField {
+  display: grid;
+  gap: var(--ac-space-1_4);
+}
+
+.thumb,
+.line,
+.lineShort,
+.pill,
+.inputBox {
+  display: block;
+  background: var(--ac-skeleton-gradient);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.thumb {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--ac-panel-radius);
+}
+
+.line,
+.lineShort {
+  height: 0.75rem;
+  border-radius: var(--ac-pill-radius);
+}
+
+.lineShort {
+  width: 62%;
+}
+
+.pill {
+  height: 2.75rem;
+  border-radius: var(--ac-btn-radius);
+}
+
+.pillSmall {
+  width: 4.5rem;
+  height: 2rem;
+  border-radius: var(--ac-pill-radius);
+  display: block;
+  background: linear-gradient(90deg, var(--ac-color-surface-soft) 25%, var(--ac-color-border) 50%, var(--ac-color-surface-soft) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.inputBox {
+  height: 2.5rem;
+  border-radius: var(--ac-radius);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb,
+  .line,
+  .lineShort,
+  .pill,
+  .pillSmall,
+  .inputBox {
+    animation: none;
+  }
+}

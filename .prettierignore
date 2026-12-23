@@ -1,0 +1,4 @@
+.serena/
+dist/
+coverage/
+pnpm-lock.yaml

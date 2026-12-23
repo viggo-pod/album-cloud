@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "dist"
+  },
+  "exclude": [
+    "src/**/*.test.ts",
+    "src/cli/e2e-stubs.ts",
+    "src/cli/seed-e2e.ts",
+    "src/cli/server-e2e.ts",
+    "src/cli/task-worker-e2e.ts"
+  ]
+}

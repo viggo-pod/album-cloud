@@ -1,0 +1,172 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build-and-unit:
+    name: Build, Typecheck, Lint & Unit Tests
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build backend workspaces
+        run: |
+          pnpm --filter @album-cloud/config build
+          pnpm --filter @album-cloud/contracts build
+          pnpm --filter @album-cloud/api build
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Contracts tests
+        run: pnpm --filter @album-cloud/contracts exec vitest run
+
+      - name: API unit tests
+        run: pnpm --filter @album-cloud/api test
+
+      - name: Build web workspaces (public + admin)
+        run: pnpm --filter @album-cloud/web build
+
+      - name: Web unit tests
+        run: pnpm --filter @album-cloud/web test
+
+  pg17-integration:
+    name: PostgreSQL 17 Integration Tests
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: album_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d album_test"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build config and contracts
+        run: |
+          pnpm --filter @album-cloud/config build
+          pnpm --filter @album-cloud/contracts build
+
+      - name: Prepare isolated PG17 test databases
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h 127.0.0.1 -U postgres -d album_test -c "CREATE DATABASE album_migration_test;"
+          psql -h 127.0.0.1 -U postgres -d album_test -c "CREATE DATABASE album_folders_test;"
+          psql -h 127.0.0.1 -U postgres -d album_test -c "CREATE DATABASE album_recycle_test;"
+          psql -h 127.0.0.1 -U postgres -d album_test -c "CREATE DATABASE album_cloud_test;"
+
+      - name: Run baseline migration idempotency integration tests (PG17)
+        env:
+          V2_MIGRATION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/album_migration_test
+        run: pnpm --filter @album-cloud/api exec vitest run src/db/migration.test.ts
+
+      - name: Run Folders integration tests (PG17)
+        env:
+          V2_FOLDER_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/album_folders_test
+        run: pnpm --filter @album-cloud/api exec vitest run src/modules/folders.test.ts
+
+      - name: Run Album / Media / Recycle-bin integration tests (PG17)
+        env:
+          DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/album_recycle_test
+        run: pnpm --filter @album-cloud/api exec vitest run src/modules/album-media-recycle.test.ts
+
+      - name: Run Cloud Shares & Public Cloud integration tests (PG17, if present)
+        env:
+          DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/album_cloud_test
+        run: |
+          if [ -f apps/api/src/modules/cloud-endpoints.test.ts ]; then
+            pnpm --filter @album-cloud/api exec vitest run src/modules/cloud-endpoints.test.ts
+          fi
+
+  e2e:
+    name: Playwright E2E (Mobile & Desktop)
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    needs: [build-and-unit]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright Chromium
+        run: |
+          if [ "${{ runner.environment }}" = "self-hosted" ]; then
+            pnpm exec playwright install chromium
+          else
+            pnpm exec playwright install --with-deps chromium
+          fi
+
+      - name: Start isolated E2E Compose stack
+        run: pnpm e2e:up
+
+      - name: Run full-journey Playwright E2E (360x800 Mobile + 1280x800 Desktop)
+        run: pnpm e2e
+
+      - name: Upload E2E screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-screenshots
+          path: test-results/e2e-screenshots
+          retention-days: 3
+          if-no-files-found: ignore
+
+      - name: Tear down E2E Compose stack
+        if: always()
+        run: pnpm e2e:down

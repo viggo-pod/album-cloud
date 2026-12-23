@@ -1,0 +1,32 @@
+FROM node:22-alpine AS build
+
+RUN corepack enable
+WORKDIR /app
+
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
+COPY apps/api/package.json apps/api/package.json
+COPY packages/config/package.json packages/config/package.json
+COPY packages/contracts/package.json packages/contracts/package.json
+RUN pnpm install --frozen-lockfile
+
+COPY apps/api apps/api
+COPY packages/config packages/config
+COPY packages/contracts packages/contracts
+ARG API_BUILD_SCRIPT=build
+RUN pnpm --filter @album-cloud/config --filter @album-cloud/contracts run build \
+  && pnpm --filter @album-cloud/api run ${API_BUILD_SCRIPT} \
+  && pnpm --filter @album-cloud/api deploy --prod /opt/api
+
+FROM node:22-alpine AS runtime
+
+RUN apk add --no-cache ffmpeg
+
+ENV NODE_ENV=production
+WORKDIR /app
+COPY --from=build --chown=node:node /opt/api ./
+COPY --from=build --chown=node:node /app/apps/api/src/db/migrations ./dist/db/migrations
+RUN mkdir -p /data/media && chown -R node:node /data
+
+USER node
+EXPOSE 3000
+CMD ["node", "dist/server.js"]

@@ -1,0 +1,45 @@
+{
+  "name": "@album-cloud/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && rm -rf dist/db/migrations && mkdir -p dist/db && cp -R src/db/migrations dist/db/migrations",
+    "build:e2e": "tsc -p tsconfig.e2e.build.json && rm -rf dist/db/migrations && mkdir -p dist/db && cp -R src/db/migrations dist/db/migrations",
+    "store:init": "node dist/cli/init-store.js",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node dist/db/migrate.js",
+    "e2e:seed": "node dist/cli/seed-e2e.js",
+    "lifecycle:worker": "node dist/cli/lifecycle-worker.js",
+    "task:worker": "node dist/cli/task-worker.js",
+    "dev": "tsx watch src/server.ts",
+    "predev": "pnpm --filter @album-cloud/config --filter @album-cloud/contracts run build",
+    "start": "node dist/server.js",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@album-cloud/config": "workspace:*",
+    "@album-cloud/contracts": "workspace:*",
+    "@aws-sdk/client-s3": "3.1156.0",
+    "@aws-sdk/s3-request-presigner": "3.1156.0",
+    "@fastify/cookie": "11.1.3",
+    "@fastify/multipart": "10.1.6",
+    "@node-rs/argon2": "2.2.2",
+    "archiver": "^8.0.0",
+    "dotenv": "18.0.8",
+    "drizzle-orm": "0.45.4",
+    "fastify": "5.12.7",
+    "postgres": "3.4.9",
+    "sharp": "0.35.5",
+    "web-push": "^3.6.7",
+    "xlsx": "0.18.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/archiver": "^8.0.0",
+    "@types/web-push": "^3.6.4",
+    "drizzle-kit": "0.31.11",
+    "tsx": "4.20.6"
+  }
+}

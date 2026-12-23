@@ -1,0 +1,44 @@
+/* 商家端相册详情页样式（对照 album-has-picture.jpg，严格沿用 v1 design-system.css 令牌） */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ac-space-3);
+  padding: var(--ac-space-2) 0 calc(4.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+.uploadBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ac-space-2);
+  padding: var(--ac-space-2) var(--ac-space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--ac-panel-radius);
+  background: var(--card);
+  font-size: var(--ac-font-sm);
+  color: var(--foreground);
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ac-space-4);
+  min-height: 52dvh;
+  padding: var(--ac-space-6) var(--ac-space-3);
+  text-align: center;
+}
+
+.emptyIconWrap {
+  display: grid;
+  width: 4.5rem;
+  height: 4.5rem;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--muted);
+  color: var(--primary);
+}
+

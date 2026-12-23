@@ -1,0 +1,153 @@
+/* 商家端「所有照片」页样式（对齐 my-all-picture.jpg 与 my-all-picture-upload.jpg，沿用 v1 design-system.css tokens） */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ac-space-3);
+  padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+.headerBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ac-space-3);
+}
+
+.headerLeft {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--ac-space-2);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--ac-font-lg);
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.countPill {
+  border-radius: var(--ac-pill-radius);
+  background: var(--muted);
+  padding: var(--ac-space-0_5) var(--ac-space-2);
+  font-size: var(--ac-font-xs);
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.uploadBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ac-space-2);
+  border-radius: 0.625rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
+  background: color-mix(in srgb, var(--primary) 8%, var(--card));
+  padding: var(--ac-space-2) var(--ac-space-3);
+  font-size: var(--ac-font-xs);
+  color: var(--foreground);
+}
+
+/* 底部固定双操作栏：批量编辑 + 上传 */
+.bottomBar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--ac-z-batch);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--card) 96%, transparent);
+  padding: 0.625rem max(var(--ac-edge-inset), env(safe-area-inset-right, 0px))
+    calc(0.625rem + env(safe-area-inset-bottom, 0px))
+    max(var(--ac-edge-inset), env(safe-area-inset-left, 0px));
+  backdrop-filter: blur(10px);
+}
+
+/* 底部上传菜单（对齐 my-all-picture-upload.jpg） */
+.uploadSheetList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ac-space-2);
+  padding-bottom: var(--ac-space-2);
+}
+
+.uploadOptionBtn {
+  display: flex;
+  width: 100%;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ac-space-2);
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: 0.875rem var(--ac-space-4);
+  font-size: var(--ac-font-md);
+  font-weight: 600;
+  color: var(--foreground);
+  transition: background-color 150ms ease;
+}
+
+.uploadOptionBtn:hover {
+  background: var(--muted);
+}
+
+.albumPickerList {
+  display: flex;
+  max-height: 55vh;
+  flex-direction: column;
+  gap: var(--ac-space-2);
+  overflow-y: auto;
+}
+
+.albumPickerItem {
+  display: flex;
+  width: 100%;
+  cursor: pointer;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ac-space-2);
+  border-radius: 0.625rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: var(--ac-space-3) 0.875rem;
+  text-align: left;
+  font-size: var(--ac-font-base);
+  color: var(--foreground);
+}
+
+.albumPickerItem:hover {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 5%, var(--card));
+}
+
+.filterTabs {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ac-space-1_5);
+  padding: 0 var(--ac-space-0_5);
+}
+
+.filterTabBtn {
+  padding: 0.35rem var(--ac-space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--ac-pill-radius);
+  background: var(--card);
+  color: var(--muted-foreground);
+  font-size: var(--ac-font-xs);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.filterTabBtnActive {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+}

@@ -1,0 +1,228 @@
+name: album-cloud-prod
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_USER: ${POSTGRES_USER}
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+    volumes:
+      - ../data/postgres:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      API_HOST: 0.0.0.0
+      API_PORT: 3000
+      ADMIN_ENTRY_CODE: ${ADMIN_ENTRY_CODE:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+      APP_ORIGIN: ${APP_ORIGIN}
+      COOKIE_SECURE: ${COOKIE_SECURE}
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      LOG_LEVEL: ${LOG_LEVEL}
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES}
+      TASK_LEASE_MS: ${TASK_LEASE_MS:-30000}
+      TRANSLATION_PROVIDER: ${TRANSLATION_PROVIDER:-google}
+      GOOGLE_TRANSLATE_API_KEY: ${GOOGLE_TRANSLATE_API_KEY:-}
+      TRANSLATION_MONTHLY_CHAR_LIMIT: ${TRANSLATION_MONTHLY_CHAR_LIMIT:-450000}
+      TRANSLATION_API_URL: ${TRANSLATION_API_URL:-}
+      TRANSLATION_API_KEY: ${TRANSLATION_API_KEY:-}
+      TRANSLATION_API_REGION: ${TRANSLATION_API_REGION:-}
+      MEDIA_ROOT: /data/media
+      NODE_ENV: ${NODE_ENV:-production}
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-}
+      PUSH_SUBSCRIPTION_ENCRYPTION_KEY: ${PUSH_SUBSCRIPTION_ENCRYPTION_KEY:-}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL}
+      SESSION_SECRET: ${SESSION_SECRET}
+      STORAGE_DRIVER: ${STORAGE_DRIVER:-local}
+      S3_ENDPOINT: ${S3_ENDPOINT:-}
+      S3_REGION: ${S3_REGION:-auto}
+      S3_BUCKET: ${S3_BUCKET:-}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+      S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-false}
+      R2_PUBLIC_WORKER_ORIGIN: ${R2_PUBLIC_WORKER_ORIGIN:-}
+      R2_PRESIGNED_URL_TTL_SECONDS: ${R2_PRESIGNED_URL_TTL_SECONDS:-120}
+      CLOUDFLARE_ZONE_ID: ${CLOUDFLARE_ZONE_ID:-}
+      CLOUDFLARE_PURGE_TOKEN: ${CLOUDFLARE_PURGE_TOKEN:-}
+      FEISHU_WEBHOOK_URL: ${FEISHU_WEBHOOK_URL:-}
+      FEISHU_WEBHOOK_SECRET: ${FEISHU_WEBHOOK_SECRET:-}
+      GDRIVE_BACKUP_ENABLED: ${GDRIVE_BACKUP_ENABLED:-false}
+      GDRIVE_FOLDER_ID: ${GDRIVE_FOLDER_ID:-}
+      GDRIVE_SERVICE_ACCOUNT_JSON_BASE64: ${GDRIVE_SERVICE_ACCOUNT_JSON_BASE64:-}
+      GDRIVE_SERVICE_ACCOUNT_KEY_FILE: ${GDRIVE_SERVICE_ACCOUNT_KEY_FILE:-}
+      GDRIVE_OAUTH_CLIENT_ID: ${GDRIVE_OAUTH_CLIENT_ID:-}
+      GDRIVE_OAUTH_CLIENT_SECRET: ${GDRIVE_OAUTH_CLIENT_SECRET:-}
+      GDRIVE_OAUTH_REFRESH_TOKEN: ${GDRIVE_OAUTH_REFRESH_TOKEN:-}
+      SITE_NAME: ${SITE_NAME}
+      INFRA_PROVIDER_NAME: ${INFRA_PROVIDER_NAME:-Cloudflare}
+      STORAGE_PROVIDER_NAME: ${STORAGE_PROVIDER_NAME:-Cloudflare R2}
+      BACKUP_MANIFEST_PATH: /backups/backup-manifest.json
+      BACKUP_MAX_AGE_HOURS: ${BACKUP_MAX_AGE_HOURS:-24}
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3000/health/ready').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+    volumes:
+      - ../data/media:/data/media
+      - ${BACKUP_DIR:-../backups}:/backups:ro
+
+  lifecycle:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+    depends_on:
+      api:
+        condition: service_healthy
+    command:
+      [
+        'sh',
+        '-c',
+        'while true; do if node dist/cli/lifecycle-worker.js --execute; then sleep "$${LIFECYCLE_INTERVAL_SECONDS}"; else sleep 5; fi; done',
+      ]
+    environment:
+      APP_ORIGIN: ${APP_ORIGIN}
+      API_HOST: 0.0.0.0
+      API_PORT: 3000
+      COOKIE_SECURE: ${COOKIE_SECURE}
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      LOG_LEVEL: ${LOG_LEVEL}
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES}
+      TASK_LEASE_MS: ${TASK_LEASE_MS:-30000}
+      TRANSLATION_API_URL: ${TRANSLATION_API_URL:-}
+      TRANSLATION_API_KEY: ${TRANSLATION_API_KEY:-}
+      TRANSLATION_API_REGION: ${TRANSLATION_API_REGION:-}
+      LIFECYCLE_INTERVAL_SECONDS: ${LIFECYCLE_INTERVAL_SECONDS:-3600}
+      MEDIA_ROOT: /data/media
+      NODE_ENV: ${NODE_ENV:-production}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL}
+      SESSION_SECRET: ${SESSION_SECRET}
+      STORAGE_DRIVER: ${STORAGE_DRIVER:-local}
+      S3_ENDPOINT: ${S3_ENDPOINT:-}
+      S3_REGION: ${S3_REGION:-auto}
+      S3_BUCKET: ${S3_BUCKET:-}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+      S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-false}
+      R2_PUBLIC_WORKER_ORIGIN: ${R2_PUBLIC_WORKER_ORIGIN:-}
+      CLOUDFLARE_ZONE_ID: ${CLOUDFLARE_ZONE_ID:-}
+      CLOUDFLARE_PURGE_TOKEN: ${CLOUDFLARE_PURGE_TOKEN:-}
+      FEISHU_WEBHOOK_URL: ${FEISHU_WEBHOOK_URL:-}
+      FEISHU_WEBHOOK_SECRET: ${FEISHU_WEBHOOK_SECRET:-}
+      GDRIVE_BACKUP_ENABLED: ${GDRIVE_BACKUP_ENABLED:-false}
+      GDRIVE_FOLDER_ID: ${GDRIVE_FOLDER_ID:-}
+      GDRIVE_SERVICE_ACCOUNT_JSON_BASE64: ${GDRIVE_SERVICE_ACCOUNT_JSON_BASE64:-}
+      GDRIVE_SERVICE_ACCOUNT_KEY_FILE: ${GDRIVE_SERVICE_ACCOUNT_KEY_FILE:-}
+      GDRIVE_OAUTH_CLIENT_ID: ${GDRIVE_OAUTH_CLIENT_ID:-}
+      GDRIVE_OAUTH_CLIENT_SECRET: ${GDRIVE_OAUTH_CLIENT_SECRET:-}
+      GDRIVE_OAUTH_REFRESH_TOKEN: ${GDRIVE_OAUTH_REFRESH_TOKEN:-}
+      LIFECYCLE_ENABLED: '1'
+      BACKUP_MANIFEST_PATH: /backups/backup-manifest.json
+      BACKUP_MAX_AGE_HOURS: ${BACKUP_MAX_AGE_HOURS:-24}
+      SITE_NAME: ${SITE_NAME}
+    restart: unless-stopped
+    volumes:
+      - ../data/media:/data/media
+      - ${BACKUP_DIR:-../backups}:/backups:ro
+
+  task-worker:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+    depends_on:
+      api:
+        condition: service_healthy
+    command: ['node', 'dist/cli/task-worker.js']
+    environment:
+      APP_ORIGIN: ${APP_ORIGIN}
+      API_HOST: 0.0.0.0
+      API_PORT: 3000
+      COOKIE_SECURE: ${COOKIE_SECURE}
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      LOG_LEVEL: ${LOG_LEVEL}
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES}
+      TASK_LEASE_MS: ${TASK_LEASE_MS:-30000}
+      TRANSLATION_PROVIDER: ${TRANSLATION_PROVIDER:-google}
+      GOOGLE_TRANSLATE_API_KEY: ${GOOGLE_TRANSLATE_API_KEY:-}
+      TRANSLATION_MONTHLY_CHAR_LIMIT: ${TRANSLATION_MONTHLY_CHAR_LIMIT:-450000}
+      TRANSLATION_API_URL: ${TRANSLATION_API_URL:-}
+      TRANSLATION_API_KEY: ${TRANSLATION_API_KEY:-}
+      TRANSLATION_API_REGION: ${TRANSLATION_API_REGION:-}
+      MEDIA_ROOT: /data/media
+      NODE_ENV: ${NODE_ENV:-production}
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-}
+      PUSH_SUBSCRIPTION_ENCRYPTION_KEY: ${PUSH_SUBSCRIPTION_ENCRYPTION_KEY:-}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL}
+      SESSION_SECRET: ${SESSION_SECRET}
+      STORAGE_DRIVER: ${STORAGE_DRIVER:-local}
+      S3_ENDPOINT: ${S3_ENDPOINT:-}
+      S3_REGION: ${S3_REGION:-auto}
+      S3_BUCKET: ${S3_BUCKET:-}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+      S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-false}
+      R2_PUBLIC_WORKER_ORIGIN: ${R2_PUBLIC_WORKER_ORIGIN:-}
+      CLOUDFLARE_ZONE_ID: ${CLOUDFLARE_ZONE_ID:-}
+      CLOUDFLARE_PURGE_TOKEN: ${CLOUDFLARE_PURGE_TOKEN:-}
+      FEISHU_WEBHOOK_URL: ${FEISHU_WEBHOOK_URL:-}
+      FEISHU_WEBHOOK_SECRET: ${FEISHU_WEBHOOK_SECRET:-}
+      GDRIVE_BACKUP_ENABLED: ${GDRIVE_BACKUP_ENABLED:-false}
+      GDRIVE_FOLDER_ID: ${GDRIVE_FOLDER_ID:-}
+      GDRIVE_SERVICE_ACCOUNT_JSON_BASE64: ${GDRIVE_SERVICE_ACCOUNT_JSON_BASE64:-}
+      GDRIVE_SERVICE_ACCOUNT_KEY_FILE: ${GDRIVE_SERVICE_ACCOUNT_KEY_FILE:-}
+      GDRIVE_OAUTH_CLIENT_ID: ${GDRIVE_OAUTH_CLIENT_ID:-}
+      GDRIVE_OAUTH_CLIENT_SECRET: ${GDRIVE_OAUTH_CLIENT_SECRET:-}
+      GDRIVE_OAUTH_REFRESH_TOKEN: ${GDRIVE_OAUTH_REFRESH_TOKEN:-}
+      SITE_NAME: ${SITE_NAME}
+      INFRA_PROVIDER_NAME: ${INFRA_PROVIDER_NAME:-Cloudflare}
+      STORAGE_PROVIDER_NAME: ${STORAGE_PROVIDER_NAME:-Cloudflare R2}
+    restart: unless-stopped
+    volumes:
+      - ../data/media:/data/media
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.web
+      args:
+        VITE_ADMIN_ENTRY_CODE: ${ADMIN_ENTRY_CODE:?ADMIN_ENTRY_CODE is required}
+    environment:
+      ADMIN_ENTRY_CODE: ${ADMIN_ENTRY_CODE:?ADMIN_ENTRY_CODE is required}
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-134217728}
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'wget', '--quiet', '--spider', 'http://127.0.0.1/']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    ports:
+      - '127.0.0.1:${HTTP_PORT:-18080}:80'
+    restart: unless-stopped

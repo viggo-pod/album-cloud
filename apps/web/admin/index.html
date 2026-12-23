@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f8fafd" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <title>Album Cloud Admin</title>
+    <script>
+      // 根据实际访问入口前缀自动同步 6 位管理入口编码，并动态注入 manifest，确保深层路由与任意 ADMIN_ENTRY_CODE 均可生效且不泄露入口
+      (function () {
+        var seg = (window.location.pathname || '').replace(/^\/+/, '').split('/')[0];
+        var entry = /^[0-9a-zA-Z]{6}$/.test(seg) ? seg : 'admin';
+        if (/^[0-9a-zA-Z]{6}$/.test(seg)) {
+          window.__AC_ADMIN_ENTRY_CODE__ = seg;
+        }
+        var link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = '/' + entry + '/manifest.webmanifest';
+        document.head.appendChild(link);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/main.tsx"></script>
+  </body>
+</html>

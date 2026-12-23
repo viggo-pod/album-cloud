@@ -1,0 +1,78 @@
+/* 商家端根目录混排页与多级文件夹详情页样式（继承 v1 design-system.css 令牌） */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ac-space-3);
+  padding: var(--ac-space-2) 0 calc(var(--ac-space-8) * 2.1 + env(safe-area-inset-bottom));
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ac-space-4);
+  min-height: 54dvh;
+  padding: var(--ac-space-6) var(--ac-space-3);
+  text-align: center;
+}
+
+/* 对照 folder-empty.jpg 的居中 2x2 目录示意插画卡片 */
+.emptyIllustration {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--ac-space-2);
+  padding: var(--ac-space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--muted);
+}
+
+.emptyIllustrationTile {
+  display: grid;
+  width: 3.75rem;
+  height: 3.75rem;
+  place-items: center;
+  border-radius: var(--ac-panel-radius);
+  background: var(--card);
+  color: var(--primary);
+  box-shadow: var(--ac-card-shadow);
+}
+
+.emptyCopy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ac-space-1_5);
+  max-width: 19rem;
+}
+
+.emptyActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ac-space-3);
+  width: 100%;
+  max-width: 21rem;
+}
+
+/* 根目录底部控制条：左下角 3 态切换 + 右下角批量编辑（顶部严格留白不放按钮） */
+.rootBottomControlRow {
+  position: sticky;
+  z-index: 22;
+  bottom: calc(4.1rem + env(safe-area-inset-bottom));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ac-space-2);
+  padding-top: var(--ac-space-2);
+}
+
+.folderFloatingSwitcherWrap {
+  position: fixed;
+  z-index: 24;
+  bottom: calc(4.25rem + env(safe-area-inset-bottom));
+  left: max(var(--ac-edge-inset), env(safe-area-inset-left));
+  display: inline-flex;
+  align-items: center;
+}

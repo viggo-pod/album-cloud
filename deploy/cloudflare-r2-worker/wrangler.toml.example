@@ -1,0 +1,17 @@
+# 复制为 wrangler.toml 后填写实际域名与唯一私有 R2 Bucket 名称（严禁为 Bucket 开启 r2.dev 或直绑公网自定义域名）
+name = "album-cloud-r2-media"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "album-cloud-media-private"
+
+[[routes]]
+pattern = "media.example.com/public/*"
+zone_name = "example.com"
+
+[vars]
+# 英文逗号分隔允许的站内 Referer 主机名；留空则仅执行路径白名单与爬虫/原图拦截
+ALLOWED_REFERER_HOSTS = "album.example.com,media.example.com"

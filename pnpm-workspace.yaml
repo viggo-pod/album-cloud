@@ -1,0 +1,22 @@
+packages:
+  - apps/*
+  - packages/*
+
+onlyBuiltDependencies:
+  - esbuild
+allowBuilds:
+  esbuild: true
+
+injectWorkspacePackages: true
+
+minimumReleaseAgeExclude:
+  - '@fastify/multipart@10.1.6'
+
+supportedArchitectures:
+  os:
+    - linux
+  cpu:
+    - x64
+  libc:
+    - glibc
+    - musl

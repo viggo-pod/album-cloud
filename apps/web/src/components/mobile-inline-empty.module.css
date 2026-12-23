@@ -1,0 +1,44 @@
+.empty {
+  box-sizing: border-box;
+  display: grid;
+  width: 100%;
+  justify-items: center;
+  gap: var(--ac-space-2);
+  margin-block: var(--ac-space-5);
+  padding: var(--ac-space-6) var(--ac-space-3);
+  border-block: 1px dashed var(--border);
+  border-inline: 0;
+  border-radius: 0;
+  background: var(--card);
+  text-align: center;
+}
+
+.icon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--ac-pill-radius);
+  color: var(--foreground);
+  background: var(--secondary);
+  font-size: var(--ac-font-2xl);
+  font-weight: 600;
+}
+
+.empty h2,
+.empty p {
+  margin: 0;
+}
+
+.empty h2 {
+  color: var(--foreground);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.empty p {
+  max-width: 28rem;
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+}

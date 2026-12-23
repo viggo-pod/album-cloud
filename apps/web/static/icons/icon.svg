@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Album Cloud</title>
+  <desc id="desc">A minimalist dark album cover icon.</desc>
+  <rect width="512" height="512" rx="112" fill="#0f172a"/>
+  <rect x="96" y="80" width="320" height="352" rx="28" fill="#f8fafc"/>
+  <rect x="128" y="112" width="256" height="176" rx="16" fill="#38bdf8"/>
+  <circle cx="194" cy="174" r="28" fill="#f8fafc"/>
+  <path d="m144 264 74-72 52 48 32-34 66 58H144Z" fill="#0f172a"/>
+  <rect x="144" y="328" width="176" height="20" rx="10" fill="#0f172a"/>
+  <rect x="144" y="364" width="112" height="20" rx="10" fill="#94a3b8"/>
+</svg>

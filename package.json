@@ -1,0 +1,39 @@
+{
+  "name": "album-cloud",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.21.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "pnpm --recursive --if-present run build",
+    "checksums:generate": "node scripts/checksums.mjs generate",
+    "checksums:verify": "node scripts/checksums.mjs verify",
+    "dev": "pnpm --parallel --filter @album-cloud/web --filter @album-cloud/api run dev",
+    "e2e": "playwright test --config=playwright.e2e.config.ts e2e/full-journey.spec.ts",
+    "e2e:down": "node scripts/e2e-compose.mjs down",
+    "e2e:install": "playwright install --with-deps chromium",
+    "e2e:up": "node scripts/e2e-compose.mjs up",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "release:pack": "node scripts/build-release.mjs",
+    "test": "pnpm --workspace-concurrency=1 --recursive --if-present run test && node --test scripts/release-tools.test.mjs",
+    "test:api": "pnpm --filter @album-cloud/api test",
+    "test:web": "pnpm --filter @album-cloud/web test",
+    "typecheck": "pnpm --recursive --if-present run typecheck",
+    "version:bump": "node scripts/release-version.mjs bump"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.56.0",
+    "@types/node": "26.6.5",
+    "eslint": "10.13.0",
+    "globals": "17.13.0",
+    "prettier": "3.9.10",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.71.2",
+    "vitest": "5.0.5"
+  }
+}

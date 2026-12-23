@@ -1,0 +1,42 @@
+.notice {
+  position: fixed;
+  z-index: var(--ac-z-banner);
+  right: max(var(--ac-edge-inset), env(safe-area-inset-right));
+  bottom: calc(4rem + env(safe-area-inset-bottom));
+  max-width: min(24rem, calc(100vw - 2rem));
+  padding: var(--ac-space-3) var(--ac-space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--ac-panel-radius);
+  background: var(--card);
+  box-shadow: var(--ac-shadow-md);
+  color: var(--foreground);
+}
+
+.installCard {
+  display: flex;
+  align-items: center;
+  gap: var(--ac-space-3);
+}
+
+.installIcon {
+  width: var(--ac-space-8);
+  height: var(--ac-space-8);
+  border-radius: var(--ac-btn-radius);
+  flex-shrink: 0;
+}
+
+.installMeta {
+  min-width: 0;
+  flex: 1;
+}
+
+.installTitle {
+  font-size: var(--ac-font-base);
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.installDesc {
+  font-size: var(--ac-font-xs);
+  color: var(--muted-foreground);
+}

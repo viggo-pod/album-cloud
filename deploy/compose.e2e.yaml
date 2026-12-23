@@ -1,0 +1,52 @@
+# E2E 专用覆盖层：仅测试栈叠加，使用源码多阶段构建与独立 E2E 卷，生产编排 compose.yaml 不含任何 E2E 变量与测试 CLI
+services:
+  db:
+    volumes: !override
+      - e2e_postgres_data:/var/lib/postgresql/data
+
+  api:
+    build:
+      dockerfile: deploy/Dockerfile.api.dev
+      args:
+        API_BUILD_SCRIPT: build:e2e
+    command: ['node', 'dist/cli/server-e2e.js']
+    environment:
+      E2E_FAKE_WEB_PUSH: ${E2E_FAKE_WEB_PUSH:-0}
+      E2E_FAKE_WEB_PUSH_FAIL_ONCE: ${E2E_FAKE_WEB_PUSH_FAIL_ONCE:-0}
+      E2E_FAKE_TRANSLATION: ${E2E_FAKE_TRANSLATION:-0}
+    volumes: !override
+      - e2e_media_data:/data/media
+
+  lifecycle:
+    build:
+      dockerfile: deploy/Dockerfile.api.dev
+      args:
+        API_BUILD_SCRIPT: build:e2e
+    volumes: !override
+      - e2e_media_data:/data/media
+
+  task-worker:
+    build:
+      dockerfile: deploy/Dockerfile.api.dev
+      args:
+        API_BUILD_SCRIPT: build:e2e
+    command: ['node', 'dist/cli/task-worker-e2e.js']
+    environment:
+      E2E_FAKE_WEB_PUSH: ${E2E_FAKE_WEB_PUSH:-0}
+      E2E_FAKE_WEB_PUSH_FAIL_ONCE: ${E2E_FAKE_WEB_PUSH_FAIL_ONCE:-0}
+      E2E_FAKE_TRANSLATION: ${E2E_FAKE_TRANSLATION:-0}
+    volumes: !override
+      - e2e_media_data:/data/media
+
+  web:
+    build:
+      dockerfile: deploy/Dockerfile.web.dev
+      args:
+        # 需随 compose.yaml 一并注入 ADMIN_ENTRY_CODE（例如通过 scripts/e2e-compose.mjs 启动）
+        VITE_ADMIN_ENTRY_CODE: ${ADMIN_ENTRY_CODE:?ADMIN_ENTRY_CODE is required}
+    environment:
+      ADMIN_ENTRY_CODE: ${ADMIN_ENTRY_CODE:?ADMIN_ENTRY_CODE is required}
+
+volumes:
+  e2e_postgres_data:
+  e2e_media_data:
