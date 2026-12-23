@@ -3,8 +3,18 @@ name: CI
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'README-zh.md'
+      - 'docs/**'
+      - 'LICENSE'
   pull_request:
     branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'README-zh.md'
+      - 'docs/**'
+      - 'LICENSE'
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -13,7 +23,7 @@ concurrency:
 jobs:
   build-and-unit:
     name: Build, Typecheck, Lint & Unit Tests
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -39,6 +49,9 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
+      - name: Verify checksums
+        run: pnpm checksums:verify
+
       - name: Lint
         run: pnpm lint
 
@@ -56,7 +69,7 @@ jobs:
 
   pg17-integration:
     name: PostgreSQL 17 Integration Tests
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
     services:
       postgres:
         image: postgres:17-alpine
@@ -126,7 +139,7 @@ jobs:
 
   e2e:
     name: Playwright E2E (Mobile & Desktop)
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
     needs: [build-and-unit]
     steps:
       - name: Checkout repository
