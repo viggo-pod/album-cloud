@@ -19,17 +19,17 @@ Minimalist open-source single-site cloud album — a lightweight self-hosted alt
 
 ## Screenshots
 
-| Public Directory (Mobile) | Public Album (Mobile) | Favorites (Mobile) |
+| Public Directory (Mobile) | Public Album (Mobile · Dark) | Favorites (Mobile) |
 | :---: | :---: | :---: |
-| ![Public Directory Mobile](docs/screenshots/public-directory-mobile.png) | ![Public Album Mobile](docs/screenshots/public-album-mobile.png) | ![Public Favorites Mobile](docs/screenshots/public-favorites-mobile.png) |
+| ![Public Directory Mobile](docs/screenshots/en/public-directory-mobile.png) | ![Public Album Mobile Dark](docs/screenshots/en/public-album-mobile.png) | ![Public Favorites Mobile](docs/screenshots/en/public-favorites-mobile.png) |
 
-| Admin Login (Mobile) | Admin Directory (Mobile) | Admin Media Library (Mobile) | Admin Center (Mobile) |
+| Admin Login (Mobile) | Admin Directory (Mobile · Dark) | Admin Media Library (Mobile) | Admin Center (Mobile · Dark) |
 | :---: | :---: | :---: | :---: |
-| ![Admin Login Mobile](docs/screenshots/admin-login-mobile.png) | ![Admin Directory Mobile](docs/screenshots/admin-directory-mobile.png) | ![Admin Media Mobile](docs/screenshots/admin-media-mobile.png) | ![Admin Center Mobile](docs/screenshots/admin-me-mobile.png) |
+| ![Admin Login Mobile](docs/screenshots/en/admin-login-mobile.png) | ![Admin Directory Mobile Dark](docs/screenshots/en/admin-directory-mobile.png) | ![Admin Media Mobile](docs/screenshots/en/admin-media-mobile.png) | ![Admin Center Mobile Dark](docs/screenshots/en/admin-me-mobile.png) |
 
-**Public Directory (Desktop)**
+**Public Directory (Desktop · Dark)**
 
-![Public Directory Desktop](docs/screenshots/public-directory-desktop.png)
+![Public Directory Desktop Dark](docs/screenshots/en/public-directory-desktop.png)
 
 ---
 

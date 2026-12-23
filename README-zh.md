@@ -19,17 +19,17 @@
 
 ## 界面预览
 
-| 公开目录（移动端） | 公开相册（移动端） | 本地收藏（移动端） |
+| 公开目录（移动端） | 公开相册（移动端 · 深色） | 本地收藏（移动端） |
 | :---: | :---: | :---: |
-| ![公开目录移动端](docs/screenshots/public-directory-mobile.png) | ![公开相册移动端](docs/screenshots/public-album-mobile.png) | ![本地收藏移动端](docs/screenshots/public-favorites-mobile.png) |
+| ![公开目录移动端](docs/screenshots/zh/public-directory-mobile.png) | ![公开相册移动端深色](docs/screenshots/zh/public-album-mobile.png) | ![本地收藏移动端](docs/screenshots/zh/public-favorites-mobile.png) |
 
-| 后台登录（移动端） | 后台目录管理（移动端） | 素材库（移动端） | 管理中心（移动端） |
+| 后台登录（移动端） | 后台目录管理（移动端 · 深色） | 素材库（移动端） | 管理中心（移动端 · 深色） |
 | :---: | :---: | :---: | :---: |
-| ![后台登录移动端](docs/screenshots/admin-login-mobile.png) | ![后台目录管理移动端](docs/screenshots/admin-directory-mobile.png) | ![素材库移动端](docs/screenshots/admin-media-mobile.png) | ![管理中心移动端](docs/screenshots/admin-me-mobile.png) |
+| ![后台登录移动端](docs/screenshots/zh/admin-login-mobile.png) | ![后台目录管理移动端深色](docs/screenshots/zh/admin-directory-mobile.png) | ![素材库移动端](docs/screenshots/zh/admin-media-mobile.png) | ![管理中心移动端深色](docs/screenshots/zh/admin-me-mobile.png) |
 
-**公开目录（桌面端）**
+**公开目录（桌面端 · 深色）**
 
-![公开目录桌面端](docs/screenshots/public-directory-desktop.png)
+![公开目录桌面端深色](docs/screenshots/zh/public-directory-desktop.png)
 
 ---
 
