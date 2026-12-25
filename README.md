@@ -5,9 +5,9 @@
 A lightweight, self-hosted cloud album for one site — built in the style of 微购相册 (wegooooo.com), with no store, no orders, and no visitor sign-ups.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/viggo-pod/album-cloud)
+[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/cycliclab/album-cloud)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D22.12-339933.svg)](package.json)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/viggo-pod/album-cloud/pulls)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/cycliclab/album-cloud/pulls)
 
 **[English](README.md) · [简体中文](README-zh.md)**
 
